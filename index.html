@@ -9,24 +9,26 @@
     <meta name="description" content="موقع Sonix الرسمي للمهندس عبدالله محمد. متخصص في تطوير الروبوتات، البرمجيات، حلول إنترنت الأشياء، وتصميم المواقع. حوّل فكرتك إلى حقيقة.">
     <meta name="keywords" content="Sonix, عبدالله محمد, مطور, مبرمج, روبوتات, برمجيات, انترنت الأشياء, تصميم مواقع, مصر, تكنولوجيا, ابتكار, portfolio, 3d portfolio">
     <meta name="author" content="عبدالله محمد علي حسن (Sonix)">
-    <link rel="canonical" href="https://your-domain.com/"> <!-- Add your domain here -->
+    <link rel="canonical" href="https://sonix-it.vercel.app/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://your-domain.com/"> <!-- Add your domain here -->
+    <meta property="og:url" content="https://sonix-it.vercel.app/">
     <meta property="og:title" content="Sonix | عبدالله محمد - عالم من الابتكار التكنولوجي">
     <meta property="og:description" content="موقع Sonix الرسمي للمهندس عبدالله محمد. متخصص في تطوير الروبوتات، البرمجيات، حلول إنترنت الأشياء، وتصميم المواقع.">
-    <meta property="og:image" content="https://placehold.co/1200x630/0a0a1a/00aaff?text=Sonix+3D"> <!-- Add a link to a preview image -->
+    <meta property="og:image" content="https://sonix-it.vercel.app/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://your-domain.com/"> <!-- Add your domain here -->
+    <meta property="twitter:url" content="https://sonix-it.vercel.app/">
     <meta property="twitter:title" content="Sonix | عبدالله محمد - عالم من الابتكار التكنولوجي">
     <meta property="twitter:description" content="موقع Sonix الرسمي للمهندس عبدالله محمد. متخصص في تطوير الروبوتات، البرمجيات، حلول إنترنت الأشياء، وتصميم المواقع.">
-    <meta property="twitter:image" content="https://placehold.co/1200x630/0a0a1a/00aaff?text=Sonix+3D"> <!-- Add a link to a preview image -->
+    <meta property="twitter:image" content="https://sonix-it.vercel.app/og-image.jpg">
 
     <!-- Favicon -->
-    <link rel="icon" href="https://placehold.co/32x32/00aaff/ffffff?text=S" type="image/png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -64,6 +66,10 @@
             --c-primary: #34d399; --c-primary-hover: #10b981; --c-secondary: #4ade80; --c-bg: #051414; --c-card-bg: rgba(12, 36, 36, 0.5); --c-card-border: rgba(52, 211, 153, 0.2); --c-text: #a7f3d0; --c-text-muted: #6ee7b7; --c-accent-bg: rgba(0, 20, 10, 0.3);
         }
 
+        html, body { overflow-x: hidden; }
+        header.site-header { background-color: color-mix(in srgb, var(--c-bg) 92%, transparent) !important; border-bottom: 1px solid var(--c-card-border); }
+        .stat-link { display: flex; align-items: center; gap: .9rem; text-align: right; }
+        @media (max-width: 767px) { .glass-card:hover { transform: none; } }
         html { scroll-behavior: smooth; scroll-padding-top: var(--scroll-padding); }
         body {
             font-family: 'Cairo', sans-serif;
@@ -102,7 +108,7 @@
         .section-accent { background-color: var(--c-accent-bg); }
 
         .primary-btn, .secondary-btn {
-            padding: 0.75rem 1.75rem; border-radius: 999px; font-weight: 700; transition: all 0.3s ease; position: relative; overflow: hidden;
+            display: inline-block; text-align: center; padding: 0.75rem 1.75rem; border-radius: 999px; font-weight: 700; transition: all 0.3s ease; position: relative; overflow: hidden;
         }
         .primary-btn { background-color: var(--c-primary); color: var(--c-bg); }
         .secondary-btn { border: 2px solid var(--c-primary); color: var(--c-primary); }
@@ -167,28 +173,27 @@
     </div>
 
     <!-- Header & Navigation (LTR Direction for layout) -->
-    <header dir="ltr" class="bg-opacity-50 backdrop-blur-md sticky top-0 z-50 shadow-lg" style="background-color: var(--c-card-bg);">
+    <header dir="ltr" class="site-header backdrop-blur-md sticky top-0 z-50 shadow-lg">
         <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
             <a href="#home" class="text-3xl font-black tracking-wider nav-link" style="color: var(--c-primary);">Sonix</a>
             <div class="hidden md:flex items-center space-x-8">
                 <a href="#home" class="nav-link" style="color: var(--c-text);">الرئيسية</a>
                 <a href="#about" class="nav-link" style="color: var(--c-text);">عني</a>
-                <a href="#products" class="nav-link" style="color: var(--c-text);">منتجاتنا</a>
+                <a href="#products" class="nav-link" style="color: var(--c-text);">خبراتنا</a>
                 <a href="#projects" class="nav-link" style="color: var(--c-text);">مشاريعي</a>
                 <a href="#youtube-videos" class="nav-link" style="color: var(--c-text);">يوتيوب</a>
                 <a href="#contact" class="nav-link" style="color: var(--c-text);">تواصل معنا</a>
             </div>
-            <div class="flex items-center space-x-4">
-                <button id="theme-btn" class="text-xl" style="color: var(--c-text);"><i class="fas fa-palette"></i></button>
-                <a href="#" id="login-btn" class="secondary-btn px-4 py-2 rounded-lg text-sm">سجل دخولك</a>
-                <button id="mobile-menu-button" class="md:hidden focus:outline-none text-2xl" style="color: var(--c-text);"><i class="fas fa-bars"></i></button>
+            <div class="flex items-center space-x-4" dir="ltr">
+                <button id="theme-btn" aria-label="تغيير المظهر" class="text-xl" style="color: var(--c-text);"><i class="fas fa-palette"></i></button>
+                <button id="mobile-menu-button" aria-label="القائمة" class="md:hidden focus:outline-none text-2xl" style="color: var(--c-text);"><i class="fas fa-bars"></i></button>
             </div>
         </nav>
         <!-- Mobile Menu (RTL) -->
-        <div id="mobile-menu" dir="rtl" class="hidden md:hidden bg-black bg-opacity-80">
+        <div id="mobile-menu" dir="rtl" class="hidden md:hidden" style="background-color: var(--c-bg); border-top: 1px solid var(--c-card-border);">
             <a href="#home" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">الرئيسية</a>
             <a href="#about" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">عني</a>
-            <a href="#products" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">منتجاتنا</a>
+            <a href="#products" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">خبراتنا</a>
             <a href="#projects" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">مشاريعي</a>
             <a href="#youtube-videos" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">يوتيوب</a>
             <a href="#contact" class="block py-2 px-4 text-sm hover:bg-gray-800 nav-link">تواصل معنا</a>
@@ -198,7 +203,7 @@
     <!-- Main Content Wrapper -->
     <div id="main-content-wrapper" class="main-content">
         <!-- Hero Section -->
-        <section id="home" class="h-screen relative overflow-hidden flex items-center">
+        <section id="home" class="min-h-[85vh] md:h-screen relative overflow-hidden flex items-center">
             <canvas id="hero-canvas"></canvas>
             <div class="container mx-auto px-6 relative z-10">
                 <div class="w-full md:w-1/2 text-center md:text-right">
@@ -207,7 +212,7 @@
                         <span class="block text-3xl md:text-5xl" style="color: var(--c-primary);">هندسة المستقبل الرقمي</span>
                     </h1>
                     <p class="text-lg md:text-xl text-gray-300 mb-8 max-w-xl mx-auto md:mx-0 scroll-animation" style="--delay: 0.2s;">من الروبوتات المتقدمة إلى الحلول البرمجية الذكية، نحن نبني جسوراً نحو الغد.</p>
-                    <a href="#products" class="primary-btn shiny-btn text-lg scroll-animation" style="--delay: 0.4s;">اكتشف ابتكاراتنا</a>
+                    <a href="#projects" class="primary-btn shiny-btn text-lg scroll-animation" style="--delay: 0.4s;">اكتشف أعمالنا</a>
                 </div>
             </div>
         </section>
@@ -225,7 +230,7 @@
                     </div>
                     <div class="glass-card p-8 scroll-animation" style="--delay: 0.2s;">
                         <h3 class="text-2xl font-bold mb-4 text-white">عني، عبدالله محمد</h3>
-                        <p class="leading-relaxed text-gray-300">منذ صغري وأنا شغوف بالتكنولوجيا. في الثانوية، كان تخصصي هو الإلكترونيات، حيث كنت أحاكي الدوائر الإلكترونية وأقوم بإنشاء دوائر منطقية على لوحات PCB. لدي شغف خاص بتكنولوجيا تصنيع الروبوتات، سواء الشخصية مثل Ameca وSophia أو الروبوتات الحربية المتقدمة.</p>
+                        <p class="leading-relaxed text-gray-300">منذ صغري وأنا شغوف بالتكنولوجيا. في الثانوية، كان تخصصي هو الإلكترونيات، حيث كنت أحاكي الدوائر الإلكترونية وأقوم بإنشاء دوائر منطقية على لوحات PCB. لدي شغف خاص بتكنولوجيا تصنيع الروبوتات، سواء الشخصية مثل <span dir="ltr">Ameca</span> و<span dir="ltr">Sophia</span> أو الروبوتات الحربية المتقدمة.</p>
                     </div>
                 </div>
             </div>
@@ -238,32 +243,32 @@
                     <h2 class="text-4xl md:text-5xl font-bold section-title scroll-animation">مجالات خبرتنا</h2>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                    <div class="glass-card p-6 text-center cursor-pointer product-category-card scroll-animation" data-page="electronics">
+                    <div class="glass-card p-6 text-center scroll-animation">
                         <i class="fas fa-microchip text-5xl mb-4" style="color: var(--c-primary);"></i>
                         <h3 class="text-2xl font-bold mb-2 text-white">إلكترونيات و IoT</h3>
                         <p class="text-gray-400">أجهزة ذكية وحلول إنترنت الأشياء المبتكرة.</p>
                     </div>
-                    <div class="glass-card p-6 text-center cursor-pointer product-category-card scroll-animation" style="--delay: 0.1s;" data-page="software">
+                    <div class="glass-card p-6 text-center scroll-animation" style="--delay: 0.1s;">
                         <i class="fas fa-code text-5xl mb-4" style="color: var(--c-primary);"></i>
                         <h3 class="text-2xl font-bold mb-2 text-white">برامج وسوفت وير</h3>
                         <p class="text-gray-400">تطبيقات وأنظمة برمجية مصممة لحل المشاكل العصرية.</p>
                     </div>
-                    <div class="glass-card p-6 text-center cursor-pointer product-category-card scroll-animation" style="--delay: 0.2s;" data-page="robots">
+                    <div class="glass-card p-6 text-center scroll-animation" style="--delay: 0.2s;">
                         <i class="fas fa-robot text-5xl mb-4" style="color: var(--c-primary);"></i>
                         <h3 class="text-2xl font-bold mb-2 text-white">الروبوتات</h3>
                         <p class="text-gray-400">روبوتات خدمية وصناعية ذات قدرات متطورة.</p>
                     </div>
-                    <div class="glass-card p-6 text-center cursor-pointer product-category-card scroll-animation" style="--delay: 0.3s;" data-page="cars">
+                    <div class="glass-card p-6 text-center scroll-animation" style="--delay: 0.3s;">
                         <i class="fas fa-car text-5xl mb-4" style="color: var(--c-primary);"></i>
                         <h3 class="text-2xl font-bold mb-2 text-white">السيارات</h3>
                         <p class="text-gray-400">تقنيات وحلول برمجية متقدمة لقطاع السيارات.</p>
                     </div>
-                    <div class="glass-card p-6 text-center cursor-pointer product-category-card scroll-animation" style="--delay: 0.4s;" data-page="energy">
+                    <div class="glass-card p-6 text-center scroll-animation" style="--delay: 0.4s;">
                         <i class="fas fa-bolt text-5xl mb-4" style="color: var(--c-primary);"></i>
                         <h3 class="text-2xl font-bold mb-2 text-white">إنتاج الطاقة</h3>
                         <p class="text-gray-400">حلول مبتكرة لتوليد وإدارة الطاقة النظيفة.</p>
                     </div>
-                    <div class="glass-card p-6 text-center cursor-pointer product-category-card scroll-animation" style="--delay: 0.5s;" data-page="design">
+                    <div class="glass-card p-6 text-center scroll-animation" style="--delay: 0.5s;">
                         <i class="fas fa-paint-brush text-5xl mb-4" style="color: var(--c-primary);"></i>
                         <h3 class="text-2xl font-bold mb-2 text-white">تصميم المواقع</h3>
                         <p class="text-gray-400">تصميم مواقع احترافية تبدأ من 5$ فقط.</p>
@@ -282,10 +287,10 @@
                     <!-- Project 1: ERP & POS -->
                     <div class="glass-card overflow-hidden scroll-animation flex flex-col justify-between">
                         <div>
-                            <img src="images/erp-pos.png" alt="Leopard ERP & POS" class="w-full h-48 object-cover object-top">
+                            <img src="images/erp-pos.png" alt="منظومة ERP &amp; POS" class="w-full h-48 object-cover object-top">
                             <div class="p-6">
                                 <span class="text-xs font-bold px-2 py-1 rounded bg-blue-500/20 text-cyan-400 mb-2 inline-block">SaaS / Enterprise</span>
-                                <h3 class="text-2xl font-bold mb-2 text-white">Leopard ERP & POS</h3>
+                                <h3 class="text-2xl font-bold mb-2 text-white">منظومة ERP &amp; POS</h3>
                                 <p class="text-gray-300 text-sm mb-4">منظومة كاشير ومحاسبة وإدارة مخازن متكاملة تدعم العمل Offline والمزامنة السحابية والصلاحيات (RBAC).</p>
                             </div>
                         </div>
@@ -448,7 +453,7 @@
                 <div class="glass-card p-10 max-w-4xl mx-auto scroll-animation">
                     <h2 class="text-4xl font-black mb-4 text-white">لديك فكرة مشروع؟</h2>
                     <p class="text-lg text-gray-300 mb-8 max-w-2xl mx-auto">يمكنني تصميم وتطوير موقعك أو تطبيقك القادم بسعر يبدأ من 5$ . دعنا نحول فكرتك إلى واقع رقمي ملموس.</p>
-                    <a href="https://wa.me/201285512241" target="_blank" class="primary-btn shiny-btn text-lg">اطلب منتجك الرقمي الآن</a>
+                    <a href="https://wa.me/201285512241" target="_blank" rel="noopener" class="primary-btn shiny-btn text-lg">اطلب منتجك الرقمي الآن</a>
                 </div>
             </div>
         </section>
@@ -459,54 +464,45 @@
                 <div class="text-center mb-16">
                     <h2 class="text-4xl md:text-5xl font-bold section-title scroll-animation">تواصل معنا</h2>
                 </div>
-                <p class="text-lg text-gray-400 mb-8 scroll-animation" style="--delay: 0.2s;">لخدمة العملاء والدعم الفني، أو لمناقشة مشروعك القادم.</p>
-                <p class="text-4xl font-bold mt-2 tracking-widest scroll-animation" style="--delay: 0.4s; color: var(--c-primary);">01285512241</p>
+                <p class="text-lg text-gray-400 mb-10 scroll-animation" style="--delay: 0.2s;">لمناقشة مشروعك القادم أو للدعم الفني، اختر الطريقة الأنسب لك.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                    <a href="https://wa.me/201285512241?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9" target="_blank" rel="noopener" class="glass-card p-6 block scroll-animation">
+                        <i class="fab fa-whatsapp text-4xl mb-3" style="color: var(--c-primary);"></i>
+                        <h3 class="text-xl font-bold text-white mb-1">واتساب</h3>
+                        <p class="text-gray-400" dir="ltr">01285512241</p>
+                    </a>
+                    <a href="tel:+201285512241" class="glass-card p-6 block scroll-animation" style="--delay: 0.1s;">
+                        <i class="fas fa-phone text-4xl mb-3" style="color: var(--c-primary);"></i>
+                        <h3 class="text-xl font-bold text-white mb-1">اتصال</h3>
+                        <p class="text-gray-400" dir="ltr">+20 128 551 2241</p>
+                    </a>
+                    <a href="mailto:bm1943440@gmail.com" class="glass-card p-6 block scroll-animation" style="--delay: 0.2s;">
+                        <i class="fas fa-envelope text-4xl mb-3" style="color: var(--c-primary);"></i>
+                        <h3 class="text-xl font-bold text-white mb-1">البريد الإلكتروني</h3>
+                        <p class="text-gray-400 break-all" dir="ltr">bm1943440@gmail.com</p>
+                    </a>
+                </div>
             </div>
         </section>
     </div>
-
-    <!-- Product Pages (Hidden by default) -->
-    <div id="page-content-wrapper">
-        <!-- A function will generate these pages dynamically -->
-    </div>
-
     <!-- Footer -->
     <footer class="bg-black py-8 mt-auto">
         <div class="container mx-auto px-6 text-center text-gray-400">
             <p class="mb-4">تواصل معي على الشبكات الاجتماعية</p>
-            <div class="flex justify-center space-x-6 space-x-reverse mb-6">
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-facebook-f text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-instagram text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-tiktok text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-youtube text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-discord text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-telegram text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-whatsapp text-2xl"></i></a>
-                <a href="#" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-github text-2xl"></i></a>
+            <div class="flex justify-center flex-wrap gap-6 mb-6">
+                <a href="https://github.com/abdullahprocom" target="_blank" rel="noopener" aria-label="GitHub" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-github text-2xl"></i></a>
+                <a href="https://youtube.com/@abdullah_mohammed_aly" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-youtube text-2xl"></i></a>
+                <a href="https://www.linkedin.com/in/abdullah-mohammed-a456922a9/" target="_blank" rel="noopener" aria-label="LinkedIn" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-linkedin-in text-2xl"></i></a>
+                <a href="https://www.facebook.com/bdallhmhmd.652269" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-facebook-f text-2xl"></i></a>
+                <a href="https://www.instagram.com/abdallah_mohmed_aly" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-instagram text-2xl"></i></a>
+                <a href="https://wa.me/201285512241" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-white transition-transform hover:scale-125"><i class="fab fa-whatsapp text-2xl"></i></a>
+                <a href="mailto:bm1943440@gmail.com" aria-label="Email" class="hover:text-white transition-transform hover:scale-125"><i class="fas fa-envelope text-2xl"></i></a>
             </div>
-            <p>&copy; 2025 Sonix. جميع الحقوق محفوظة. تصميم وتطوير عبدالله محمد.</p>
+            <p>&copy; <span id="year">2026</span> Sonix. جميع الحقوق محفوظة. تصميم وتطوير عبدالله محمد.</p>
         </div>
     </footer>
 
     <!-- Modals -->
-    <div id="login-modal" class="modal">
-        <div class="modal-content glass-card">
-            <span class="close-btn">&times;</span>
-            <div class="text-center">
-                <h2 class="text-3xl font-bold mb-6 text-white">تسجيل الدخول</h2>
-                <button class="w-full bg-red-600 text-white font-bold py-3 px-4 rounded-lg flex items-center justify-center mb-4 hover:bg-red-700 transition">
-                    <i class="fab fa-google mr-3"></i> تسجيل الدخول باستخدام جوجل
-                </button>
-                <p class="text-xs text-gray-400 mb-4">ملاحظة: تسجيل الدخول الفعلي يتطلب برمجة من جانب الخادم (Backend).</p>
-                <div class="my-4 flex items-center"><hr class="flex-grow border-gray-600"><span class="px-4 text-gray-400">أو</span><hr class="flex-grow border-gray-600"></div>
-                <form>
-                    <input type="email" placeholder="البريد الإلكتروني" class="w-full p-3 mb-4 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <input type="password" placeholder="كلمة المرور" class="w-full p-3 mb-4 bg-gray-700 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <button type="submit" class="w-full primary-btn shiny-btn font-bold py-3 px-4 rounded-lg">تسجيل الدخول</button>
-                </form>
-            </div>
-        </div>
-    </div>
 
     <div id="theme-modal" class="modal">
         <div class="modal-content glass-card">
@@ -540,13 +536,17 @@
 
             const geometry = new THREE.IcosahedronGeometry(1.5, 0);
             const material = new THREE.MeshStandardMaterial({
-                color: 0xffffff,
+                color: new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim() || '#00aaff'),
                 metalness: 0.6,
                 roughness: 0.3,
                 wireframe: true,
+                transparent: true,
+                opacity: 0.55,
             });
             const shape = new THREE.Mesh(geometry, material);
             scene.add(shape);
+            const placeShape = () => { const wide = window.innerWidth >= 768; shape.position.x = wide ? -2.6 : 0; shape.position.y = wide ? 0 : 1.2; material.opacity = wide ? 0.6 : 0.3; };
+            placeShape();
 
             const pointLight = new THREE.PointLight(0xffffff, 1);
             pointLight.position.set(5, 5, 5);
@@ -566,6 +566,7 @@
             const clock = new THREE.Clock();
             const animate = () => {
                 const elapsedTime = clock.getElapsedTime();
+                material.color.set(getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim() || '#00aaff');
                 shape.rotation.y = .3 * elapsedTime;
                 shape.rotation.x = .3 * elapsedTime;
 
@@ -582,6 +583,7 @@
                 camera.aspect = window.innerWidth / window.innerHeight;
                 camera.updateProjectionMatrix();
                 renderer.setSize(window.innerWidth, window.innerHeight);
+                placeShape();
             });
         }
 
@@ -608,52 +610,9 @@
             skillElement.style.setProperty('--delay', `${index * 50}ms`);
             skillElement.innerHTML = `
                 <i class="${skill.icon} text-6xl" style="color: ${skill.color};"></i>
-                <p class="mt-2 font-semibold">${skill.name}</p>
+                <p class="mt-2 font-semibold" dir="ltr">${skill.name}</p>
             `;
             skillsContainer.appendChild(skillElement);
-        });
-
-        // --- Product Pages Data ---
-        const productCategories = {
-            electronics: { title: 'منتجات الإلكترونيات و IoT', products: [{ name: 'جهاز ذكي X1', price: '1500', img: 'Smart+Device' }] },
-            software: { title: 'منتجات البرامج والسوفت وير', products: [{ name: 'نظام إدارة Sonix', price: '5000', img: 'Software+System' }] },
-            robots: { title: 'منتجات الروبوتات', products: [{ name: 'روبوت خدمي A-1', price: '25000', img: 'Service+Robot' }] },
-            cars: { title: 'تقنيات السيارات', products: [{ name: 'وحدة تحكم ذكية', price: '3000', img: 'Car+Tech' }] },
-            energy: { title: 'حلول إنتاج الطاقة', products: [{ name: 'لوح شمسي فائق الكفاءة', price: '4500', img: 'Solar+Panel' }] },
-            design: { title: 'خدمات تصميم المواقع', products: [{ name: 'باقة تصميم أساسية', price: '5', img: 'Web+Design' }] }
-        };
-
-        const pageContentWrapper = document.getElementById('page-content-wrapper');
-        Object.keys(productCategories).forEach(key => {
-            const category = productCategories[key];
-            const pageDiv = document.createElement('div');
-            pageDiv.id = `${key}-page`;
-            pageDiv.className = 'page-content py-28';
-            
-            let productsHTML = category.products.map(p => `
-                <div class="glass-card overflow-hidden">
-                    <img src="https://placehold.co/600x400/${html.dataset.theme === 'light' ? '007bff' : '00aaff'}/ffffff?text=${p.img}" alt="صورة منتج" class="w-full h-56 object-cover">
-                    <div class="p-6">
-                        <h3 class="text-xl font-bold mb-2 text-white">${p.name}</h3>
-                        <p class="text-2xl font-bold mb-4" style="color: var(--c-primary);">${p.price}$</p>
-                        <div class="flex justify-between">
-                            <a href="#" class="secondary-btn shiny-btn text-sm">عرض التفاصيل</a>
-                            <a href="#" class="primary-btn shiny-btn text-sm">اطلب الآن</a>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-
-            pageDiv.innerHTML = `
-                <div class="container mx-auto px-6">
-                    <button class="secondary-btn mb-8 back-to-main">&larr; العودة للرئيسية</button>
-                    <h2 class="text-4xl font-bold text-center mb-12 section-title">${category.title}</h2>
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        ${productsHTML}
-                    </div>
-                </div>
-            `;
-            pageContentWrapper.appendChild(pageDiv);
         });
 
         // --- Theme Switcher ---
@@ -692,11 +651,6 @@
         applyTheme(savedTheme);
         themeBtn.addEventListener('click', () => toggleModal(themeModal, true));
 
-        // --- Modal Controls ---
-        const loginModal = document.getElementById('login-modal');
-        const loginBtn = document.getElementById('login-btn');
-        loginBtn.addEventListener('click', (e) => { e.preventDefault(); toggleModal(loginModal, true); });
-
         function toggleModal(modal, show) {
             if (show) modal.classList.add('active');
             else modal.classList.remove('active');
@@ -709,44 +663,17 @@
             modal.querySelector('.close-btn').addEventListener('click', () => toggleModal(modal, false));
         });
 
+        const yearEl = document.getElementById('year'); if (yearEl) yearEl.textContent = new Date().getFullYear();
+
         // --- Mobile Menu ---
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
         mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
 
-        // --- Page Navigation (Products) ---
-        const mainContent = document.getElementById('main-content-wrapper');
-        
-        function showPage(pageId) {
-            mainContent.classList.add('hidden');
-            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
-            const targetPage = document.getElementById(pageId + '-page');
-            if (targetPage) {
-                pageContentWrapper.style.display = 'block';
-                targetPage.classList.add('active');
-                window.scrollTo(0, 0);
-            }
-        }
-
-        function showMainContent() {
-            pageContentWrapper.style.display = 'none';
-            document.querySelectorAll('.page-content').forEach(page => page.classList.remove('active'));
-            mainContent.classList.remove('hidden');
-        }
-
-        document.querySelectorAll('.product-category-card').forEach(card => {
-            card.addEventListener('click', () => showPage(card.dataset.page));
-        });
-
-        pageContentWrapper.addEventListener('click', (e) => {
-            if (e.target.classList.contains('back-to-main')) showMainContent();
-        });
-
         // --- Smooth Scrolling & Nav Link Activation ---
         document.querySelectorAll('a.nav-link').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
                 e.preventDefault();
-                showMainContent();
                 setTimeout(() => {
                     const targetElement = document.querySelector(this.getAttribute('href'));
                     if(targetElement) targetElement.scrollIntoView({ behavior: 'smooth' });
